@@ -315,10 +315,10 @@ h1{
 .behaviours-shortcut{display:flex;justify-content:flex-end;margin-top:1.15rem}
 .behaviours-shortcut a{display:grid;place-items:center;border-radius:16px;min-width:52px;min-height:52px;text-decoration:none}
 .behaviours-shortcut a:focus-visible{outline:3px solid var(--green);outline-offset:5px}
-.behaviours-shortcut img{display:block;width:clamp(96px,13vw,160px);height:auto;filter:drop-shadow(0 4px 9px rgba(6,63,44,.22))}
+.behaviours-shortcut img{display:block;width:clamp(96px,12vw,126px);height:auto;filter:drop-shadow(0 4px 9px rgba(6,63,44,.22))}
 .behaviours-shortcut img:not([hidden])+svg{display:none}
 .behaviours-shortcut svg{width:52px;height:52px;display:block;filter:drop-shadow(0 4px 9px rgba(6,63,44,.22))}
-@media(min-width:761px){.behaviours-shortcut{position:absolute;right:25px;bottom:16px;margin-top:0}.wrapper{padding-bottom:88px}}
+@media(min-width:761px){.behaviours-shortcut{position:absolute;right:25px;bottom:16px;margin-top:0}.wrapper:has(#academy-tools:not([hidden])){padding-bottom:148px}}
 
 </style>
 
@@ -411,7 +411,7 @@ h1{
         <button class="lock-button" id="lock-academy" type="button">Lock Academy</button>
         <div class="behaviours-shortcut">
             <a href="behaviours.html" aria-label="Explore our six behaviours">
-                <img src="behaviour-art/behaviours-button.png" alt="" width="320" height="160" hidden onload="this.hidden=false">
+                <img src="behaviour-art/behaviours-button.png" alt="" width="1500" height="1500" hidden onload="this.hidden=false">
                 <svg viewBox="0 0 52 52" aria-hidden="true" focusable="false">
                     <rect width="52" height="52" rx="14" fill="#063f2c"/>
                     <g fill="#b8ff9c">
