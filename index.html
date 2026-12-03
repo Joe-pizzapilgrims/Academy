@@ -311,6 +311,15 @@ h1{
 .lock-button{margin-top:36px;background:var(--light);color:var(--green)}
 @media(max-width:600px){.access-card{padding:24px 20px}.access-card h2{font-size:32px}}
 
+/* Separate artwork shortcut, outside the Academy tools grid. */
+.behaviours-shortcut{display:flex;justify-content:flex-end;margin-top:.55rem}
+.behaviours-shortcut a{display:grid;place-items:center;border-radius:16px;min-width:52px;min-height:52px;text-decoration:none}
+.behaviours-shortcut a:focus-visible{outline:3px solid var(--green);outline-offset:5px}
+.behaviours-shortcut img{display:block;width:clamp(125px,15.6vw,164px);height:auto;filter:drop-shadow(0 4px 9px rgba(6,63,44,.22))}
+.behaviours-shortcut img:not([hidden])+svg{display:none}
+.behaviours-shortcut svg{width:52px;height:52px;display:block;filter:drop-shadow(0 4px 9px rgba(6,63,44,.22))}
+@media(min-width:761px){.behaviours-shortcut{position:absolute;right:25px;bottom:36px;margin-top:0}.wrapper:has(#academy-tools:not([hidden])){padding-bottom:148px}}
+
 </style>
 
 </head>
@@ -400,6 +409,19 @@ h1{
     </div>
 
         <button class="lock-button" id="lock-academy" type="button">Lock Academy</button>
+        <div class="behaviours-shortcut">
+            <a href="behaviours.html" aria-label="Explore our six behaviours">
+                <img src="behaviour-art/behaviours-button.png" alt="" width="1500" height="1500" hidden onload="this.hidden=false">
+                <svg viewBox="0 0 52 52" aria-hidden="true" focusable="false">
+                    <rect width="52" height="52" rx="14" fill="#063f2c"/>
+                    <g fill="#b8ff9c">
+                        <circle cx="18" cy="15" r="4"/><circle cx="34" cy="15" r="4"/>
+                        <circle cx="18" cy="26" r="4"/><circle cx="34" cy="26" r="4"/>
+                        <circle cx="18" cy="37" r="4"/><circle cx="34" cy="37" r="4"/>
+                    </g>
+                </svg>
+            </a>
+        </div>
     </div>
 
     <div class="footer">
