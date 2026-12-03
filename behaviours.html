@@ -28,9 +28,34 @@
     .behaviour-image{display:block;width:100%;height:auto;aspect-ratio:2000/1414;object-fit:contain;border-radius:.65rem;margin:.15rem 0 .8rem}
     @media(max-width:760px){ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:480px){ol{grid-template-columns:1fr}}
+    body{isolation:isolate}
+    .pizza-decor{position:fixed;z-index:-1;inset:0;overflow:hidden;pointer-events:none}
+    .pizza-orbit{position:absolute;width:clamp(125px,15.6vw,164px);opacity:.29;will-change:transform}
+    .pizza-orbit img{display:block;width:100%;height:auto;animation:pizza-turn 49s linear infinite}
+    .pizza-orbit img[hidden]{display:none}
+    .pizza-orbit--margherita{right:1%;top:13%;animation:pizza-drift-right 37s ease-in-out infinite alternate}
+    .pizza-orbit--salsiccia{left:1%;top:56%;animation:pizza-drift-left 43s ease-in-out infinite alternate}
+    .pizza-orbit--salsiccia img{animation-duration:57s;animation-direction:reverse}
+    .pizza-decor.is-paused .pizza-orbit,.pizza-decor.is-paused img{animation-play-state:paused}
+    .motion-footer{text-align:right;margin-top:1.4rem}
+    .pizza-motion{border:0;background:transparent;color:#f0faec;padding:.6rem .25rem;min-height:44px;font:600 .8rem Arial,sans-serif;text-decoration:underline;cursor:pointer}
+    .pizza-motion:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+    @keyframes pizza-turn{to{transform:rotate(1turn)}}
+    @keyframes pizza-drift-right{0%{transform:translate(0,0)}48%{transform:translate(-9vw,9vh)}100%{transform:translate(-2vw,22vh)}}
+    @keyframes pizza-drift-left{0%{transform:translate(0,0)}48%{transform:translate(8vw,-6vh)}100%{transform:translate(2vw,11vh)}}
+    @media(max-width:600px){.pizza-orbit{opacity:.22}.pizza-orbit--margherita{right:-8%;top:10%}.pizza-orbit--salsiccia{left:-8%;top:58%}}
+    @media(prefers-reduced-motion:reduce){.pizza-orbit,.pizza-orbit img{animation:none}.motion-footer{display:none}}
   </style>
 </head>
 <body>
+  <div class="pizza-decor" id="background-pizza" aria-hidden="true">
+    <div class="pizza-orbit pizza-orbit--margherita">
+      <img src="behaviour-art/margherita.webp" alt="" width="480" height="480" decoding="async" hidden onload="this.hidden=false;document.getElementById('pizza-motion').hidden=false">
+    </div>
+    <div class="pizza-orbit pizza-orbit--salsiccia">
+      <img src="behaviour-art/salsiccia.webp" alt="" width="480" height="480" decoding="async" hidden onload="this.hidden=false;document.getElementById('pizza-motion').hidden=false">
+    </div>
+  </div>
   <main>
     <a class="back" href="index.html">← Back to the Academy</a>
     <header>
@@ -75,6 +100,16 @@
         <p>We ask why, have a go and look for better ways, for our guests, our team and the business. A little better every day.</p>
       </li>
     </ol>
+    <div class="motion-footer">
+      <button id="pizza-motion" class="pizza-motion" type="button" hidden>Pause background motion</button>
+    </div>
   </main>
+<script>
+    const pizzaMotion = document.getElementById('pizza-motion');
+    pizzaMotion.addEventListener('click', () => {
+      const isPaused = document.getElementById('background-pizza').classList.toggle('is-paused');
+      pizzaMotion.textContent = isPaused ? 'Resume background motion' : 'Pause background motion';
+    });
+  </script>
 </body>
 </html>
